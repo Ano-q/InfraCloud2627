@@ -1,6 +1,6 @@
 # InfraCloud2627
 
-Scripts voor Infrastructure & Cloud (CCNA Automation & DevNet) 2026-2027 – praktijkopdrachten week 1–6 + extra API-opdrachten.
+Scripts voor Infrastructure & Cloud (CCNA Automation & DevNet) 2026-2027 – praktijkopdrachten week 1–6 + extra API-opdrachten + Flask-deployment (9 december).
 Getest op 24/11/2026 op twee netwerkomgevingen: **CSR1000v 16.9.05** (VirtualBox, 192.168.56.101) en **CML Free 2.10.1 – R1** (IOL, 192.168.210.133).
 
 ## Structuur
@@ -12,6 +12,7 @@ Getest op 24/11/2026 op twee netwerkomgevingen: **CSR1000v 16.9.05** (VirtualBox
 | `PythonExperiment/NETMIKO/` | Week 4–6 – Netmiko eval 1–8 (01 … 05) | Windows `.venv` of Lab VM |
 | `PythonExperiment/ANSIBLE/` | Week 4–6 – Ansible eval 9–12 (06 … 09) | DEVASC Lab VM (Ansible 2.9) |
 | `PythonExperiment/API/` | Extra – Managing API Calls, School Library, Webex (eval 13–20) | Windows / Lab VM |
+| `PythonExperiment/FLASK/` | 9 december – Flask-apps en automatische deployment (venv en Docker) op een CML Linux-server (01 … 04) | Lab VM → CML Linux-server |
 
 Elke map heeft een eigen README met de exacte commando's.
 

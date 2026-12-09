@@ -1,0 +1,28 @@
+<html>
+<head>
+    <title>Flask Microweb App IP Datum</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <h1>Called via IP Gateway: {{ request.remote_addr }}</h1>
+    <h2>Datum en tijd (server): {{ nu }}</h2>
+
+    <h2>Weer in {{ plaats }}</h2>
+    {% if weer %}
+    <p>{{ weer.temp }} &deg;C, wind {{ weer.wind }} km/h (gemeten {{ weer.tijd }})</p>
+    {% else %}
+    <p>Weerbericht momenteel niet beschikbaar (geen internet of Open-Meteo onbereikbaar).</p>
+    {% endif %}
+
+    <h2>Kaart</h2>
+    <div id="map" style="height:350px;width:600px;"></div>
+    <script>
+        var map = L.map('map').setView([{{ lat }}, {{ lon }}], 11);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {maxZoom: 18, attribution: '&copy; OpenStreetMap'}).addTo(map);
+        L.marker([{{ lat }}, {{ lon }}]).addTo(map).bindPopup('{{ plaats }}');
+    </script>
+</body>
+</html>
