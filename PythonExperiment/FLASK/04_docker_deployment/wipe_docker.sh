@@ -28,7 +28,7 @@ SSH=(ssh -i "$KEY" -p "$SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=acce
 "${SSH[@]}" "REMOTE_DIR='$REMOTE_DIR' bash -s" <<'REMOTE'
 set -uo pipefail
 echo "== containers stoppen en verwijderen"
-sudo docker rm -f flask-app1 flask-app2 >/dev/null 2>&1 || true
+sudo docker rm -f flask-app1 flask-app2 flask-app1b flask-app2b >/dev/null 2>&1 || true
 echo "== venv-apps stoppen (indien actief)"
 pkill -f 'venv/bin/python.*flask_app' 2>/dev/null || true
 echo "== images verwijderen (ook het basisimage, zodat alles echt opnieuw wordt opgebouwd)"

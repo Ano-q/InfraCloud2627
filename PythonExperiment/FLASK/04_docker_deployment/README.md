@@ -5,6 +5,7 @@
 | `prep_docker.sh` | op de server | maakt mappen, installeert `docker.io` indien nodig, activeert en start de Docker-service en controleert die (+ vrije schijfruimte) |
 | `deploy_docker.sh` | op de LABVM | haalt de laatste versie uit GitHub, voert `prep_docker.sh` uit, bouwt beide images, verwijdert de oude containers en start nieuwe met poortmapping `5050:5050` en `5555:5555` |
 
+| `deploy_docker_2instanties.sh` | op de LABVM | zoals `deploy_docker.sh`, maar elk image draait twee keer: `flask-app1`/`flask-app1b` (poorten 5050 en 5051) en `flask-app2`/`flask-app2b` (poorten 5555 en 5556); de twee login-instanties delen één database via `-v flask_login_data:/data` (extern 8050, 8051, 8555 en 8556) |
 | `wipe_docker.sh` | op de LABVM | verwijdert alles op de server: containers, images, het database-volume en de geclonede repo (vraagt eerst bevestiging) |
 
 Alles verwijderen en vanaf nul herstellen (enkel GitHub + de omgeving + één script):
